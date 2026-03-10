@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Events - Rolly</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+            scroll-snap-type: y mandatory;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+        }
+        
+        /* Fixed Header */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.3), transparent);
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+            text-decoration: none;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 40px;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            position: relative;
+            padding-bottom: 5px;
+        }
+        
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: white;
+        }
+        
+        /* Full Screen Sections */
+        .event-section {
+            height: 100vh;
+            width: 100%;
+            scroll-snap-align: start;
+            position: relative;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+        
+        /* Enhanced Sections - 150vh for maximized sections */
+        .event-section.maximized {
+            height: 150vh;
+            min-height: 900px;
+        }
+        
+        /* Background Images */
+        .event-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            z-index: -2;
+            transition: transform 0.5s ease;
+        }
+        
+        .event-section:hover .event-bg {
+            transform: scale(1.05);
+        }
+        
+        .event-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to right, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.3) 50%, transparent 100%);
+            z-index: -1;
+        }
+        
+        /* Enhanced overlay for maximized sections */
+        .maximized .event-overlay {
+            background: linear-gradient(to right, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.5) 40%, rgba(0,0,0,0.2) 100%);
+        }
+        
+        /* Content */
+        .event-content {
+            max-width: 600px;
+            margin-left: 10%;
+            color: white;
+            z-index: 10;
+            transform: translateY(50px);
+            opacity: 0;
+            animation: fadeUp 1s forwards;
+        }
+        
+        /* Enhanced content for maximized sections */
+        .maximized .event-content {
+            max-width: 800px;
+            margin-left: 8%;
+        }
+        
+        @keyframes fadeUp {
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        .event-tag {
+            display: inline-block;
+            padding: 8px 20px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        /* Enhanced tag for maximized sections */
+        .maximized .event-tag {
+            padding: 12px 30px;
+            font-size: 1rem;
+            background: rgba(255,255,255,0.25);
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+        
+        .event-title {
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            line-height: 1.1;
+        }
+        
+        /* Enhanced title for maximized sections */
+        .maximized .event-title {
+            font-size: 6rem;
+            margin-bottom: 30px;
+            text-shadow: 0 0 40px rgba(255,255,255,0.3);
+        }
+        
+        .event-desc {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+        
+        /* Enhanced description for maximized sections */
+        .maximized .event-desc {
+            font-size: 1.4rem;
+            line-height: 2;
+            margin-bottom: 40px;
+            max-width: 700px;
+        }
+        
+        .event-btn {
+            display: inline-block;
+            padding: 15px 40px;
+            background: white;
+            color: #333;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        /* Enhanced button for maximized sections */
+        .maximized .event-btn {
+            padding: 20px 50px;
+            font-size: 1.2rem;
+            border-radius: 40px;
+            background: linear-gradient(135deg, #fff 0%, #f0f0f0 100%);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        
+        .event-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        
+        .maximized .event-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+        
+        /* Extra content area for maximized sections */
+        .extra-content {
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.3);
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+        
+        .extra-item {
+            text-align: center;
+        }
+        
+        .extra-item h3 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+        
+        .extra-item p {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        /* Side Navigation Dots */
+        .side-nav {
+            position: fixed;
+            right: 30px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .nav-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.5);
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .nav-dot.active {
+            background: white;
+            transform: scale(1.3);
+        }
+        
+        .nav-dot:hover::before {
+            content: attr(data-label);
+            position: absolute;
+            right: 25px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0,0,0,0.8);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            white-space: nowrap;
+        }
+        
+        /* Quarter Labels */
+        .quarter-label {
+            position: fixed;
+            left: 30px;
+            top: 50%;
+            transform: translateY(-50%) rotate(-90deg);
+            transform-origin: left center;
+            color: white;
+            font-size: 0.9rem;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            z-index: 1000;
+            opacity: 0.7;
+        }
+        
+        /* Scroll Indicator */
+        .scroll-indicator {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: white;
+            font-size: 0.8rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            animation: bounce 2s infinite;
+            z-index: 1000;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-10px); }
+            60% { transform: translateX(-50%) translateY(-5px); }
+        }
+        
+        .scroll-arrow {
+            width: 30px;
+            height: 30px;
+            border-right: 2px solid white;
+            border-bottom: 2px solid white;
+            transform: rotate(45deg);
+        }
+        
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .event-title { font-size: 2.5rem; }
+            .maximized .event-title { font-size: 3.5rem; }
+            .event-content { margin-left: 5%; margin-right: 5%; }
+            .maximized .event-content { margin-left: 5%; margin-right: 5%; }
+            .nav-links { display: none; }
+            .side-nav { right: 15px; }
+            .extra-content { grid-template-columns: 1fr; gap: 20px; }
+            .maximized { height: auto; min-height: 100vh; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Fixed Header -->
+    <header class="header">
+    <a href="index.html" class="logo">← BACK TO HOME</a>
+    <nav class="nav-links">
+        <a href="#mvp" class="active">3RD QUARTER</a>
+        <a href="#folk">4TH QUARTER</a>
+    </nav>
+</header>
+
+    <!-- Side Quarter Label -->
+    <div class="quarter-label" id="quarterLabel">3RD QUARTER</div>
+
+    <!-- Side Navigation -->
+    <div class="side-nav">
+        <!-- 3rd Quarter -->
+        <div class="nav-dot active" data-label="MVP" onclick="scrollToSection('mvp')"></div>
+        <div class="nav-dot" data-label="VPOP" onclick="scrollToSection('vpop')"></div>
+        <div class="nav-dot" data-label="Booklandia" onclick="scrollToSection('booklandia')"></div>
+        <div class="nav-dot" data-label="Xmas Party" onclick="scrollToSection('xmas')"></div>
+        <div class="nav-dot" data-label="Outreach" onclick="scrollToSection('outreach')"></div>
+        <div class="nav-dot" data-label="Math Idol" onclick="scrollToSection('math')"></div>
+        <!-- 4th Quarter -->
+        <div class="nav-dot" data-label="Folk Dance" onclick="scrollToSection('folk')"></div>
+        <div class="nav-dot" data-label="Miting de Avance" onclick="scrollToSection('miting')"></div>
+        <div class="nav-dot" data-label="Noli Me Tangere" onclick="scrollToSection('noli')"></div>
+        <div class="nav-dot" data-label="Streetdance" onclick="scrollToSection('street')"></div>
+        <div class="nav-dot" data-label="BOTB" onclick="scrollToSection('botb')"></div>
+    </div>
+
+    <!-- 3RD QUARTER EVENTS -->
+
+    <!-- MVP -->
+    <section class="event-section" id="mvp">
+        <div class="event-bg" style="background-image: url('MVP.jpg');"></div>
+        <div class="event-overlay"></div>
+        <div class="event-content">
+            <span class="event-tag">Academic Recognition</span>
+            <h1 class="event-title">MVP</h1>
+            <p class="event-desc">
+                Most Valuable Pupil recognition ceremony celebrating academic excellence 
+                and outstanding performance throughout the school year.
+            </p>
+            <a href="#mvp-detail" class="event-btn">View Details</a>
+        </div>
+    </section>
+
+    <!-- VPOP -->
+    <section class="event-section" id="vpop">
+        <div class="event-bg" style="background-image: url('VPOP.jpg');"></div>
+        <div class="event-overlay"></div>
+        <div class="event-content">
+            <span class="event-tag">Performance</span>
+            <h1 class="event-title">VPOP</h1>
+            <p class="event-desc">
+                Vocal Performance Showcase featuring the best student singers 
+                competing for the title of Voice of the People.
+            </p>
+            <a href="#vpop-detail" class="event-btn">View Details</a>
+        </div>
+    </section>
+
+    <!-- Booklandia -->
+    <section class="event-section" id="booklandia">
+        <div class="event-bg" style="background-image: url('BOOKLANDIA.jpg');"></div>
+        <div class="event-overlay"></div>
+        <div class="event-content">
+            <span class="event-tag">Literary Festival</span>
+            <h1 class="event-title">Booklandia</h1>
+            <p class="event-desc">
+                A celebration of literature and storytelling where students 
+                showcase their favorite books and creative writing.
+            </p>
+            <a href="#booklandia-detail" class="event-btn">View Details</a>
+        </div>
+    </section>
+
+    <!-- Xmas Party -->
+    <section class="event-section" id="xmas">
+        <div class="event-bg" style="background-image: url('XMAS.jpg');"></div>
+        <div class="event-overlay"></div>
+        <div class="event-content">
+            <span class="event-tag">Celebration</span>
+            <h1 class="event-title">Christmas Party</h1>
+            <p class="event-desc">
+                Annual Christmas celebration filled with games, gift giving, 
+                and memorable moments with classmates and teachers.
+            </p>
+            <a href="#xmas-detail" class="event-btn">View Details</a>
+        </div>
+    </section>
+
+    <!-- Outreach -->
+    <section class="event-section" id="outreach">
+        <div class="event-bg" style="background-image: url('OUTREACH.jpg');"></div>
+        <div class="event-overlay"></div>
+        <div class="event-content">
+            <span class="event-tag">Community Service</span>
+            <h1 class="event-title">Outreach Program</h1>
+            <p class="event-desc">
+                Giving back to the community through various service activities 
+                and spreading kindness to those in need.
+            </p>
+            <a href="#outreach-detail" class="event-btn">View Details</a>
+        </div>
+    </section>
+
+    <!-- Math Idol - MAXIMIZED -->
+    <section class="event-section maximized" id="math">
+        <div class="event-bg" style="background-image: url('MATHIDOL.jpg');"></div>
+        <div class="event-overlay"></div>
+        <div class="event-content">
+            <span class="event-tag">🏆 Ultimate Brain Battle</span>
+            <h1 class="event-title">Math Idol</h1>
+            <p class="event-desc">
+                The most intense mathematics competition where genius minds clash in epic battles of logic, 
+                speed, and precision! Watch as contestants solve complex problems under pressure, 
+                race against time, and prove who truly deserves the crown of Math Champion. 
+                From algebra to calculus, only the brightest will survive and claim victory!
+            </p>
+            <a href="#math-detail" class="event-btn">Witness the Battle →</a>
+            
+            <div class="extra-content">
+                <div class="extra-item">
+                    <h3>50+</h3>
+                    <p>Math Geniuses</p>
+                </div>
+                <div class="extra-item">
+                    <h3>5 Rounds</h3>
+                    <p>Intense Levels</p>
+                </div>
+                <div class="extra-item">
+                    <h3>⚡</h3>
+                    <p>Lightning Speed</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4TH QUARTER EVENTS -->
+
+    <!-- Folk Dance -->
+    <section class="event-section" id="folk">
+        <div class="event-bg" style="background-image: url('FOLK.jpg');"></div>
+        <div class="event-overlay"></div>
+        <div class="event-content">
+            <span class="event-tag">Cultural Dance</span>
+            <h1 class="event-title">Folk Dance</h1>
+            <p class="event-desc">
+                Celebrating Filipino culture through traditional dances 
+                showcasing our rich heritage and history.
+            </p>
+            <a href="#folk-detail" class="event-btn">View Details</a>
+        </div>
+    </section>
+
+    <!-- Miting de Avance -->
+    <section class="event-section" id="miting">
+        <div class="event-bg" style="background-image: url('MITING.jpg');"></div>
+        <div class="event-overlay"></div>
+        <div class="event-content">
+            <span class="event-tag">Leadership</span>
+            <h1 class="event-title">Miting de Avance</h1>
+            <p class="event-desc">
+                Student Council election rally where candidates present 
+                their platforms and visions for the school.
+            </p>
+            <a href="#miting-detail" class="event-btn">View Details</a>
+        </div>
+    </section>
+
+    <!-- Noli Me Tangere - NEW SECTION -->
+    <section class="event-section" id="noli">
+        <div class="event-bg" style="background-image: url('NOLI.jpg');"></div>
+        <div class="event-overlay"></div>
+        <div class="event-content">
+            <span class="event-tag">Theatrical Play</span>
+            <h1 class="event-title">Noli Me Tangere</h1>
+            <p class="event-desc">
+                A dramatic theatrical adaptation of Dr. José Rizal's revolutionary novel. 
+                Students bring to life the characters of Crisostomo Ibarra, Maria Clara, 
+                and the iconic Sisa in this powerful performance that explores love, 
+                injustice, and the awakening of Filipino national consciousness.
+            </p>
+            <a href="#noli-detail" class="event-btn">View Details</a>
+        </div>
+    </section>
+
+    <!-- Streetdance - MAXIMIZED -->
+    <section class="event-section maximized" id="street">
+        <div class="event-bg" style="background-image: url('STREET.jpg');"></div>
+        <div class="event-overlay"></div>
+        <div class="event-content">
+            <span class="event-tag">🏆 Grand Dance Competition</span>
+            <h1 class="event-title">Streetdance</h1>
+            <p class="event-desc">
+                The ultimate high-energy dance showdown where the best crews battle for supremacy! 
+                Experience explosive hip-hop routines, mind-blowing choreography, and electrifying 
+                performances that will leave you breathless. This is where legends are made and 
+                champions are crowned. Don't miss the most anticipated dance event of the year!
+            </p>
+            <a href="#street-detail" class="event-btn">Join the Battle →</a>
+            
+            <div class="extra-content">
+                <div class="extra-item">
+                    <h3>15+</h3>
+                    <p>Dance Crews</p>
+                </div>
+                <div class="extra-item">
+                    <h3>3 Rounds</h3>
+                    <p>Intense Battles</p>
+                </div>
+                <div class="extra-item">
+                    <h3>₱50K</h3>
+                    <p>Grand Prize</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BOTB - MAXIMIZED -->
+    <section class="event-section maximized" id="botb">
+        <div class="event-bg" style="background-image: url('BOTB.jpg');"></div>
+        <div class="event-overlay"></div>
+        <div class="event-content">
+            <span class="event-tag">🎸 Championship Finale</span>
+            <h1 class="event-title">Battle of the Bands</h1>
+            <p class="event-desc">
+                The grandest musical showdown of the year! Witness student bands clash in an 
+                epic battle of sound, skill, and stage presence. From rock anthems to original 
+                compositions, experience the raw energy and passion of young musicians fighting 
+                for the ultimate championship title. This is more than a competition—it's a 
+                celebration of youth, creativity, and the power of music!
+            </p>
+            <a href="index.html" class="event-btn">Back to Home →</a>
+            
+            <div class="extra-content">
+                <div class="extra-item">
+                    <h3>12</h3>
+                    <p>Amazing Bands</p>
+                </div>
+                <div class="extra-item">
+                    <h3>Live</h3>
+                    <p>Audience Voting</p>
+                </div>
+                <div class="extra-item">
+                    <h3>🏆</h3>
+                    <p>Champion Crown</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scroll Indicator -->
+    <div class="scroll-indicator">
+        <span>SCROLL</span>
+        <div class="scroll-arrow"></div>
+    </div>
+
+    <script>
+        // Navigation dots functionality
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Update active dot and quarter label on scroll
+        const sections = document.querySelectorAll('.event-section');
+        const dots = document.querySelectorAll('.nav-dot');
+        const quarterLabel = document.getElementById('quarterLabel');
+        const navLinks = document.querySelectorAll('.nav-links a');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            
+            sections.forEach((section, index) => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= (sectionTop - sectionHeight / 3)) {
+                    current = section.getAttribute('id');
+                    
+                    // Update quarter label
+                    if (index >= 6) {
+                        quarterLabel.textContent = '4TH QUARTER';
+                    } else {
+                        quarterLabel.textContent = '3RD QUARTER';
+                    }
+                }
+            });
+
+            // Update dots
+            dots.forEach((dot, index) => {
+                dot.classList.remove('active');
+                if (sections[index] && sections[index].getAttribute('id') === current) {
+                    dot.classList.add('active');
+                }
+            });
+
+            // Update nav links
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (current === 'mvp' || current === 'vpop' || current === 'booklandia' || 
+                    current === 'xmas' || current === 'outreach' || current === 'math') {
+                    if (link.textContent === '3RD QUARTER') link.classList.add('active');
+                } else {
+                    if (link.textContent === '4TH QUARTER') link.classList.add('active');
+                }
+            });
+
+            // Hide scroll indicator after first scroll
+            const indicator = document.querySelector('.scroll-indicator');
+            if (scrollY > 100) {
+                indicator.style.opacity = '0';
+            } else {
+                indicator.style.opacity = '1';
+            }
+        });
+    </script>
+
+</body>
+</html>
