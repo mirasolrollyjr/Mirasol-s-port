@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TLE-ICT | Rolly Mirasol Jr.</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #ec4899;
+            --accent: #06b6d4;
+            --dark: #0f172a;
+            --darker: #020617;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --glass: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, var(--darker) 0%, var(--dark) 50%, #1e1b4b 100%);
+            color: var(--light);
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Animated background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .bg-animation::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 20% 80%, rgba(99, 102, 241, 0.15) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(236, 72, 153, 0.15) 0%, transparent 50%),
+                        radial-gradient(circle at 40% 40%, rgba(6, 182, 212, 0.1) 0%, transparent 40%);
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(30px, -30px) rotate(120deg); }
+            66% { transform: translate(-20px, 20px) rotate(240deg); }
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1rem 5%;
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-decoration: none;
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            padding: 0.6rem 1.2rem;
+            border-radius: 9999px;
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        nav a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: -1;
+        }
+
+        nav a:hover::before {
+            opacity: 1;
+        }
+
+        nav a:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(99, 102, 241, 0.3);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 40vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8rem 5% 2rem;
+            text-align: center;
+        }
+
+        .hero-content h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+        }
+
+        .hero-content h1 span {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 50%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 4rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 3rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            border-radius: 2px;
+        }
+
+        /* Quarter Tabs */
+        .quarter-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .quarter-tab {
+            padding: 1rem 2rem;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 1rem;
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .quarter-tab:hover,
+        .quarter-tab.active {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            border-color: transparent;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.3);
+        }
+
+        /* Lesson Cards */
+        .lessons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .lesson-card {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 1.5rem;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .lesson-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(99, 102, 241, 0.3);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .lesson-header {
+            padding: 1.5rem;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.2) 0%, rgba(236, 72, 153, 0.2) 100%);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .lesson-number {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            border-radius: 9999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .lesson-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--light);
+        }
+
+        .lesson-content {
+            padding: 1.5rem;
+        }
+
+        .lesson-description {
+            color: var(--gray);
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .lesson-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 1rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .lesson-image:hover {
+            transform: scale(1.02);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Code Blocks */
+        .code-block {
+            margin: 1.5rem 0;
+            border-radius: 1rem;
+            overflow: hidden;
+        }
+
+        .code-title {
+            background: linear-gradient(135deg, #2d2d2d 0%, #1a1a1a 100%);
+            color: #fff;
+            padding: 0.8rem 1.2rem;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        pre, code {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            font-family: 'Fira Code', monospace;
+            font-size: 14px;
+            line-height: 1.6;
+            overflow-x: auto;
+        }
+
+        pre {
+            padding: 1.5rem;
+            margin: 0;
+        }
+
+        code {
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        /* Events Button */
+        .events-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--primary) 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 9999px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-top: 2rem;
+        }
+
+        .events-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(6, 182, 212, 0.4);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 3rem 5%;
+            border-top: 1px solid var(--glass-border);
+            margin-top: 4rem;
+        }
+
+        footer p {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--darker);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            border-radius: 5px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .lessons-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .quarter-tabs {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            nav {
+                display: none;
+            }
+        }
+
+        /* Fade in animation */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+<base target="_blank">
+</head>
+<body>
+    <!-- Background Animation -->
+    <div class="bg-animation"></div>
+
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <a href="index.html" class="logo" target="_self">RM.</a>
+            <nav>
+                <a href="index.html" target="_self">Home</a>
+                <a href="index.html#about" target="_self">About</a>
+                <a href="index.html#friends" target="_self">Friends</a>
+                <a href="index.html#family" target="_self">Family</a>
+                <a href="APMAIN.html" target="_self">Araling Panlipunan</a>
+                <a href="EVENTS_NEW.html" target="_self">Events</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>TLE-<span>ICT</span> Portfolio</h1>
+            <p>My journey through Information and Communications Technology lessons and projects</p>
+        </div>
+    </section>
+
+    <!-- Quarter Navigation -->
+    <section>
+        <div class="quarter-tabs">
+            <a href="#q2" class="quarter-tab active" target="_self">2nd Quarter</a>
+            <a href="#q4" class="quarter-tab" target="_self">4th Quarter</a>
+        </div>
+    </section>
+
+    <!-- 2nd Quarter Lessons -->
+    <section id="q2">
+        <h2 class="section-title">2nd Quarter Lessons</h2>
+        <div class="lessons-grid">
+
+            <!-- Lesson 1 -->
+            <div class="lesson-card fade-in">
+                <div class="lesson-header">
+                    <span class="lesson-number">Lesson 1</span>
+                    <h3 class="lesson-title">Hyperlinks</h3>
+                </div>
+                <div class="lesson-content">
+                    <p class="lesson-description">
+                        Learned how to use hyperlinks and create them using the &lt;a&gt; tags with href attributes. 
+                        Discovered 3 interactive states (hover, active, visited) and 3 types of hyperlinks: 
+                        absolute URL, relative URL, and named anchor.
+                    </p>
+                    <a href="ICT leson 1.html" target="_self">
+                        <img src="ICTLESSON1.jfif" alt="Lesson 1" class="lesson-image">
+                    </a>
+                </div>
+            </div>
+
+            <!-- Lesson 2 -->
+            <div class="lesson-card fade-in">
+                <div class="lesson-header">
+                    <span class="lesson-number">Lesson 2</span>
+                    <h3 class="lesson-title">CSS Style Sheets</h3>
+                </div>
+                <div class="lesson-content">
+                    <p class="lesson-description">
+                        Learned how to use Cascading Style Sheets (CSS) to style web pages. CSS separates 
+                        content from design, making it easier to manage and update. Explored three types of CSS: 
+                        external, embedded, and inline.
+                    </p>
+                    <a href="ICTLESSON2.html" target="_self">
+                        <img src="ICTLESSON2.jfif" alt="Lesson 2" class="lesson-image">
+                    </a>
+                </div>
+            </div>
+
+            <!-- Lesson 3 -->
+            <div class="lesson-card fade-in">
+                <div class="lesson-header">
+                    <span class="lesson-number">Lesson 3</span>
+                    <h3 class="lesson-title">Div & Span Tags</h3>
+                </div>
+                <div class="lesson-content">
+                    <p class="lesson-description">
+                        Learned how to use the div and span tags: the div tag groups large sections of a page, 
+                        while the span tag styles small portions of text. These concepts help create cleaner 
+                        and more organized webpage designs.
+                    </p>
+                    <a href="ICTLESSON3.html" target="_self">
+                        <img src="ICTLESSON3.jfif" alt="Lesson 3" class="lesson-image">
+                    </a>
+                </div>
+            </div>
+
+            <!-- Lesson 4 -->
+            <div class="lesson-card fade-in">
+                <div class="lesson-header">
+                    <span class="lesson-number">Lesson 4</span>
+                    <h3 class="lesson-title">CSS Rules & Classes</h3>
+                </div>
+                <div class="lesson-content">
+                    <p class="lesson-description">
+                        Learned about CSS rules made up of selectors and style declarations. Explored how to 
+                        use classes to apply styles to specific elements, making web design more organized 
+                        and flexible.
+                    </p>
+                    <a href="ICTLESSON4.html" target="_self">
+                        <img src="ICTLESSON4.jfif" alt="Lesson 4" class="lesson-image">
+                    </a>
+                </div>
+            </div>
+
+            <!-- Lesson 5 -->
+            <div class="lesson-card fade-in">
+                <div class="lesson-header">
+                    <span class="lesson-number">Lesson 5</span>
+                    <h3 class="lesson-title">External Style Sheets</h3>
+                </div>
+                <div class="lesson-content">
+                    <p class="lesson-description">
+                        Learned how to use an external style sheet to apply CSS to multiple web pages at once. 
+                        This makes the design more consistent and easier to update since all styles are stored 
+                        in a single CSS file.
+                    </p>
+                    <a href="ICTLESSON5.html" target="_self">
+                        <img src="ICTLESSON5.jfif" alt="Lesson 5" class="lesson-image">
+                    </a>
+                </div>
+            </div>
+
+            <!-- Lesson 6 -->
+            <div class="lesson-card fade-in">
+                <div class="lesson-header">
+                    <span class="lesson-number">Lesson 6</span>
+                    <h3 class="lesson-title">CSS Position Property</h3>
+                </div>
+                <div class="lesson-content">
+                    <p class="lesson-description">
+                        Learned how the CSS position property controls where elements appear on a webpage. 
+                        Explored different positioning types: static, relative, absolute, and fixed.
+                    </p>
+                    <a href="ICTLESSON6.html" target="_self">
+                        <img src="ICTLESSON6.jfif" alt="Lesson 6" class="lesson-image">
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 4th Quarter Lessons -->
+    <section id="q4">
+        <h2 class="section-title">4th Quarter Lessons</h2>
+        <div class="lessons-grid">
+
+            <!-- Q4 Lesson 1 -->
+            <div class="lesson-card fade-in">
+                <div class="lesson-header">
+                    <span class="lesson-number">Q4 Lesson 1</span>
+                    <h3 class="lesson-title">JavaScript Introduction</h3>
+                </div>
+                <div class="lesson-content">
+                    <p class="lesson-description">
+                        Learned about JavaScript - the most popular scripting language on the web. 
+                        Discovered how JS creates dynamic, interactive user experiences. Key concepts 
+                        include events, form validation, cookies, and the difference between static 
+                        and dynamic websites.
+                    </p>
+                    <a href="ICT4Q_L1.html" target="_self">
+                        <img src="ICT4Q_L1.jfif" alt="Q4 Lesson 1" class="lesson-image">
+                    </a>
+                </div>
+            </div>
+
+            <!-- Q4 Lesson 2 -->
+            <div class="lesson-card fade-in">
+                <div class="lesson-header">
+                    <span class="lesson-number">Q4 Lesson 2</span>
+                    <h3 class="lesson-title">Script Placement</h3>
+                </div>
+                <div class="lesson-content">
+                    <p class="lesson-description">
+                        Learned where to place JavaScript scripts: in the HEAD (pre-loaded), BODY (executed 
+                        when page loads), or as external .js files. Also learned about comments using // 
+                        for single line and /* */ for multiple lines.
+                    </p>
+                    <a href="ICT4Q_L2.html" target="_self">
+                        <img src="ICT4Q_L2.jfif" alt="Q4 Lesson 2" class="lesson-image">
+                    </a>
+                </div>
+            </div>
+
+            <!-- Q4 Lesson 3 -->
+            <div class="lesson-card fade-in">
+                <div class="lesson-header">
+                    <span class="lesson-number">Q4 Lesson 3</span>
+                    <h3 class="lesson-title">JS Characteristics</h3>
+                </div>
+                <div class="lesson-content">
+                    <p class="lesson-description">
+                        Learned the 4 characteristics of JavaScript: interpreted language, scripting language, 
+                        client-side scripting, and object-oriented programming. Explored objects, methods, 
+                        properties, and data types.
+                    </p>
+                    <a href="ICT4Q_L3.html" target="_self">
+                        <img src="ICT4Q_L3.jfif" alt="Q4 Lesson 3" class="lesson-image">
+                    </a>
+                </div>
+            </div>
+
+            <!-- Q4 Lesson 4 -->
+            <div class="lesson-card fade-in">
+                <div class="lesson-header">
+                    <span class="lesson-number">Q4 Lesson 4</span>
+                    <h3 class="lesson-title">Events & Popup Boxes</h3>
+                </div>
+                <div class="lesson-content">
+                    <p class="lesson-description">
+                        Learned about JavaScript events like onclick, onload, onmouseover, onsubmit, etc. 
+                        Discovered 3 popup boxes: Alert, Prompt, and Confirm. Also learned comparison 
+                        operators and conditional statements.
+                    </p>
+                    <a href="ICT4Q_L4.html" target="_self">
+                        <img src="ICT4Q_L4.jfif" alt="Q4 Lesson 4" class="lesson-image">
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Events Section -->
+    <section style="text-align: center;">
+        <a href="EVENTS.html" class="events-btn" target="_self">
+            🎉 View 2nd Quarter Activities & Events →
+        </a>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>Created with 💜 by <strong>Rolly P. Mirasol Jr.</strong> | 2025</p>
+    </footer>
+
+    <script>
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Header scroll effect
+        let lastScroll = 0;
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            const currentScroll = window.pageYOffset;
+
+            if (currentScroll > 100) {
+                header.style.background = 'rgba(15, 23, 42, 0.95)';
+                header.style.padding = '0.8rem 5%';
+            } else {
+                header.style.background = 'rgba(15, 23, 42, 0.8)';
+                header.style.padding = '1rem 5%';
+            }
+
+            lastScroll = currentScroll;
+        });
+
+        // Quarter tab switching
+        document.querySelectorAll('.quarter-tab').forEach(tab => {
+            tab.addEventListener('click', function(e) {
+                document.querySelectorAll('.quarter-tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>

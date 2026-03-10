@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 1 – Pambansang Kaunlaran</title>
+    <link rel="stylesheet" href="PERSONAL.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background: #f8f0ff;
+            color: #000;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        #ap {
+            background: linear-gradient(135deg, #4b0082, #9932cc, #6a0dad);
+            color: #fff;
+            border-radius: 18px;
+            border: 4px solid #e0b0ff !important;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+            padding: 3rem;
+            position: relative;
+            overflow-y: auto;
+            backdrop-filter: none;
+        }
+
+        #ap h3 {
+            font-size: 2.3rem;
+            letter-spacing: 1px;
+            text-align: center;
+            color: #fff;
+            text-shadow: 0 0 5px rgba(0,0,0,0.3);
+            margin-bottom: 1.5rem;
+            font-weight: bold;
+        }
+
+        /* h4 styling - visible with original design */
+        #ap h4 {
+            color: #ffffff !important;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.8) !important;
+            margin-top: 25px;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 10px;
+            border-radius: 5px;
+            border-left: 5px solid #e0b0ff;
+            font-weight: 700;
+        }
+
+        /* Paragraph styling */
+        #ap p {
+            color: #ffffff !important;
+            font-weight: 500;
+            line-height: 1.6;
+        }
+
+        /* FINAL List styling - BLACK TEXT with WHITE HIGHLIGHT */
+        #ap ul,
+        #ap ol,
+        section#ap ul,
+        section#ap ol,
+        .ap ul,
+        .ap ol {
+            color: #000000 !important;
+            margin-left: 20px !important;
+            padding-left: 20px !important;
+            list-style-position: outside !important;
+            visibility: visible !important;
+            opacity: 1 !important;
+            display: block !important;
+        }
+
+        #ap ul li,
+        #ap ol li,
+        section#ap ul li,
+        section#ap ol li,
+        .ap ul li,
+        .ap ol li {
+            color: #000000 !important; /* BLACK TEXT */
+            background: rgba(255, 255, 255, 0.85) !important; /* WHITE HIGHLIGHT */
+            font-weight: 500 !important;
+            line-height: 1.6 !important;
+            margin-bottom: 8px !important;
+            padding: 8px 12px !important; /* Padding for highlight effect */
+            border-radius: 5px !important; /* Rounded corners */
+            visibility: visible !important;
+            opacity: 1 !important;
+            display: list-item !important;
+            text-shadow: none !important;
+            border-left: 3px solid #e0b0ff !important; /* Purple accent border */
+        }
+
+        /* Ensure bullets and numbers are visible */
+        #ap ul {
+            list-style-type: disc !important;
+        }
+
+        #ap ol {
+            list-style-type: decimal !important;
+        }
+
+        /* Strong tags in lists - dark purple for contrast */
+        #ap li strong,
+        #ap ul li strong,
+        #ap ol li strong {
+            color: #4b0082 !important;
+            font-weight: 700 !important;
+            text-shadow: none !important;
+        }
+
+        /* Table styling */
+        #ap table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        #ap th {
+            background: #800080;
+            font-weight: 700;
+            color: #ffffff !important;
+            text-align: center;
+            padding: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+
+        #ap td {
+            color: #ffffff !important;
+            padding: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            text-align: left;
+        }
+
+        .ap-nav {
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .ap-nav a {
+            display: inline-block;
+            margin: 5px 8px;
+            padding: 10px 18px;
+            border-radius: 8px;
+            background: rgba(75, 0, 130, 0.8);
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .ap-nav a:hover {
+            background: rgba(138, 43, 226, 0.9);
+            transform: scale(1.05);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            color: #fff;
+            font-weight: bold;
+            background-color: transparent;
+            padding: 10px 0;
+        }
+
+        .ap-footer {
+            background: transparent !important;
+            margin-top: 15px;
+        }
+
+        .ap-footer a {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.2);
+            display: inline-block;
+            padding: 8px 15px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: normal;
+            transition: background 0.3s;
+        }
+
+        .ap-footer a:hover {
+            background: rgba(255, 255, 255, 0.4);
+        }
+    </style>
+</head>
+<body class="purple-theme">
+
+    <section id="ap" class="ap purple-theme">
+        <h3>Lesson 1 – Pambansang Kaunlaran</h3>
+
+        <div class="ap-nav">
+            <a href="APNAV4.html">🏠 Home</a>
+            <a href="APQ4_L1.html">📕 L1</a>
+            <a href="APQ4_L2.html">📘 L2</a>
+            <a href="APQ4_L3.html">📗 L3</a>
+            <a href="APQ4_L4.html">📙 L4</a>
+            <a href="APQ4_L5.html">📒 L5</a>
+            <a href="APQ4_L6.html">📕 L6</a>
+        </div>
+
+        <h4>Depinisyon ng Pambansang Kaunlaran</h4>
+        <p>
+            Ang <strong>Pambansang Kaunlaran</strong> ay isang estado ng bansa kung saan tinatamasa ng mga tao mula sa pinakamababang uri ng mamamayan ang nakakamanghang pagbabago sa ekonomiya at pamumuhay.
+        </p>
+
+        <h4>Mga Konsepto ng Pambansang Kaunlaran</h4>
+        <table>
+            <tr>
+                <th>Konsepto</th>
+                <th>Deskripsyon</th>
+            </tr>
+            <tr>
+                <td><strong>Pagbabago</strong></td>
+                <td>Paraan upang maging iba o naiiba; proseso ng pag-iiba o pagkakaroon ng kaibahan sa lipunan at ekonomiya</td>
+            </tr>
+            <tr>
+                <td><strong>Pag-unlad</strong></td>
+                <td>Pagbabago mula sa mababa tungo sa mataas na antas ng pamumuhay; pag-angat, pagsulong, o paglago sa pangkalahatang aspeto ng pamumuhay</td>
+            </tr>
+            <tr>
+                <td><strong>Pagsulong</strong></td>
+                <td>Pag-usad tungo sa iyong layunin o goal; pagpapaunlad ng kakayahan, kaalaman, at abilidad upang makasabay sa agos ng buhay</td>
+            </tr>
+            <tr>
+                <td><strong>Ebolusyon</strong></td>
+                <td>Pagbabago sa mga katangian sa loob ng mahabang panahon; anuman ang unang dumating ay mas mabuti sa sinundang panahon</td>
+            </tr>
+        </table>
+
+        <h4>Dalawang Konsepto ng Pag-unlad (Todaro & Smith, 2012)</h4>
+        <table>
+            <tr>
+                <th>Tradisyunal</th>
+                <th>Makabago</th>
+            </tr>
+            <tr>
+                <td>Pagtamo ng patuloy na pagtaas ng income per capita</td>
+                <td>Dapat na kumakatawan sa malawakang pagbabago sa buong sistemang panlipunan</td>
+            </tr>
+        </table>
+
+        <h4>Mga Salik na Maaaring Makatulong sa Pagsulong ng Ekonomiya</h4>
+        <ul>
+            <li><strong>Likas na yaman</strong> - mga natural resources ng bansa</li>
+            <li><strong>Yamang-tao</strong> - human resources at workforce</li>
+            <li><strong>Kapital</strong> - financial resources at investments</li>
+            <li><strong>Teknolohiya at Inobasyon</strong> - modernong teknolohiya</li>
+        </ul>
+
+        <h4>Mga Palatandaan ng Pag-unlad</h4>
+        <ol>
+            <li>Makatwiran at dinamikong kaayusan ng panlipunan</li>
+            <li>Kasaganaan at kasarinlan</li>
+            <li>Kalayaan sa kahirapan, hanapbuhay para sa lahat, umaangat na istandard ng pamumuhay, at mainam na uri ng buhay para sa lahat</li>
+            <li>Sapat na mga lingkurang panlipunan</li>
+            <li>Katarungang panlipunan</li>
+        </ol>
+
+        <h4>Sukatan ng Kaunlaran ng Bansa (United Nations)</h4>
+        <p>
+            Maliban sa paggamit ng GDP at GNP, ginagamit ang <strong>Human Development Index (HDI)</strong> bilang isa sa mga panukat sa antas ng pag-unlad ng isang bansa.
+        </p>
+        <p>
+            Ang <strong>HDI</strong> ay pangkalahatang sukat ng kakayahan ng isang bansa na matugunan ang mahahalagang aspekto ng kaunlarang pantao, kabilang ang kalusugan, edukasyon, at antas ng pamumuhay.
+        </p>
+
+        <h4>Antas ng Kaunlaran ng Bansa</h4>
+        <table>
+            <tr>
+                <th>Antas</th>
+                <th>Deskripsyon</th>
+            </tr>
+            <tr>
+                <td><strong>Maunlad na Bansa</strong> (Developed Economies)</td>
+                <td>Mga bansang may mataas na GDP, income per capita, at mataas na HDI</td>
+            </tr>
+            <tr>
+                <td><strong>Umuunlad na Bansa</strong> (Developing Economies)</td>
+                <td>Mga bansang may mga industriyang kasalukuyang pinauunlad ngunit wala pang mataas na antas ng industriyalisasyon; hindi pantay ang GDP at HDI</td>
+            </tr>
+            <tr>
+                <td><strong>Papaunlad na Bansa</strong> (Underdeveloped Economies)</td>
+                <td>Mga bansang kung ihahambing sa iba ay kulang sa industriyalisasyon; mababang antas ng agrikultura at mababang GDP, income per capita, at HDI</td>
+            </tr>
+        </table>
+
+        <h4>Mga Tungkulin para sa Pag-unlad ng Bansa</h4>
+        <ol>
+            <li>Suportahan ang ating pamahalaan</li>
+            <li>Sundin at igalang ang batas</li>
+            <li>Alagaan ang ating kapaligiran</li>
+            <li>Tumulong sa pagpuksa sa korapsyon at katiwalian sa pamahalaan</li>
+            <li>Maging produktibo</li>
+            <li>Tangkilikin ang mga produktong Pilipino</li>
+            <li>Magtipid ng enerhiya</li>
+            <li>Makilahok sa mga gawaing pansibiko</li>
+        </ol>
+
+        <h4>Mga Gampanin ng Mamamayan sa Pag-unlad ng Bansa</h4>
+        <table>
+            <tr>
+                <th>Gampanin</th>
+                <th>Mga Halimbawa</th>
+            </tr>
+            <tr>
+                <td><strong>Mapanagutan</strong></td>
+                <td>Tamang pagbabayad ng buwis, makialam</td>
+            </tr>
+            <tr>
+                <td><strong>Maabilidad</strong></td>
+                <td>Bumuo o sumali sa kooperatiba, pagnenegosyo</td>
+            </tr>
+            <tr>
+                <td><strong>Maalam</strong></td>
+                <td>Tamang pagboto, pagpapatupad at pakikilahok sa mga proyektong pangkaunlaran</td>
+            </tr>
+            <tr>
+                <td><strong>Makabansa</strong></td>
+                <td>Pakikilahok sa pamamahala ng bansa (participative governance), pagtangkilik sa mga produktong Pilipino</td>
+            </tr>
+        </table>
+
+        <footer>
+            <p>2025 Lesson 1: Pambansang Kaunlaran | Designed by Rolly Jr.</p>
+            <nav class="ap-footer">
+                <a href="APNAV4.html">Return to Main Page</a>
+            </nav>
+        </footer>
+    </section>
+
+</body>
+</html>

@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 6 – Kalakalang Panlabas</title>
+    <link rel="stylesheet" href="PERSONAL.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background: #e8f5e9;
+            color: #000;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        #ap {
+            background: linear-gradient(135deg, #1b5e20, #4caf50, #2e7d32);
+            color: #fff;
+            border-radius: 18px;
+            border: 4px solid #a5d6a7 !important;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+            padding: 3rem;
+            position: relative;
+            overflow-y: auto;
+            backdrop-filter: none;
+        }
+
+        #ap h3 {
+            font-size: 2.3rem;
+            letter-spacing: 1px;
+            text-align: center;
+            color: #fff;
+            text-shadow: 0 0 5px rgba(0,0,0,0.3);
+            margin-bottom: 1.5rem;
+            font-weight: bold;
+        }
+
+        /* FIXED h4 - visible with original design */
+        #ap h4 {
+            color: #ffffff !important;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.8) !important;
+            margin-top: 25px;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 10px;
+            border-radius: 5px;
+            border-left: 5px solid #a5d6a7;
+            font-weight: 700;
+        }
+
+        /* Paragraph styling */
+        #ap p {
+            color: #ffffff !important;
+            font-weight: 500;
+            line-height: 1.6;
+        }
+
+        /* FIXED List styling - BLACK TEXT with WHITE HIGHLIGHT */
+        #ap ul,
+        #ap ol,
+        section#ap ul,
+        section#ap ol,
+        .ap ul,
+        .ap ol {
+            color: #000000 !important;
+            margin-left: 20px !important;
+            padding-left: 20px !important;
+            list-style-position: outside !important;
+            visibility: visible !important;
+            opacity: 1 !important;
+            display: block !important;
+        }
+
+        #ap ul li,
+        #ap ol li,
+        section#ap ul li,
+        section#ap ol li,
+        .ap ul li,
+        .ap ol li {
+            color: #000000 !important; /* BLACK TEXT */
+            background: rgba(255, 255, 255, 0.85) !important; /* WHITE HIGHLIGHT */
+            font-weight: 500 !important;
+            line-height: 1.6 !important;
+            margin-bottom: 8px !important;
+            padding: 8px 12px !important; /* Padding for highlight effect */
+            border-radius: 5px !important; /* Rounded corners */
+            visibility: visible !important;
+            opacity: 1 !important;
+            display: list-item !important;
+            text-shadow: none !important;
+            border-left: 3px solid #a5d6a7 !important; /* Green accent border */
+        }
+
+        /* Ensure bullets and numbers are visible */
+        #ap ul {
+            list-style-type: disc !important;
+        }
+
+        #ap ol {
+            list-style-type: decimal !important;
+        }
+
+        /* Strong tags in lists - dark green for contrast */
+        #ap li strong,
+        #ap ul li strong,
+        #ap ol li strong {
+            color: #1b5e20 !important; /* Dark green */
+            font-weight: 700 !important;
+            text-shadow: none !important;
+        }
+
+        /* Table styling */
+        #ap table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        #ap th {
+            background: #1b5e20;
+            font-weight: 700;
+            color: #ffffff !important;
+            text-align: center;
+            padding: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+
+        #ap td {
+            color: #ffffff !important;
+            padding: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            text-align: left;
+        }
+
+        /* Nested lists in tables - also need fixing */
+        #ap td ul,
+        #ap td ol {
+            color: #000000 !important;
+            margin-left: 15px !important;
+            padding-left: 15px !important;
+        }
+
+        #ap td ul li,
+        #ap td ol li {
+            color: #000000 !important;
+            background: rgba(255, 255, 255, 0.9) !important;
+            font-size: 0.95rem !important;
+            margin-bottom: 5px !important;
+            padding: 6px 10px !important;
+            border-left: 3px solid #4caf50 !important;
+        }
+
+        .ap-nav {
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .ap-nav a {
+            display: inline-block;
+            margin: 5px 8px;
+            padding: 10px 18px;
+            border-radius: 8px;
+            background: rgba(27, 94, 32, 0.8);
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .ap-nav a:hover {
+            background: rgba(76, 175, 80, 0.9);
+            transform: scale(1.05);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            color: #fff;
+            font-weight: bold;
+            background-color: transparent;
+            padding: 10px 0;
+        }
+
+        .ap-footer {
+            background: transparent !important;
+            margin-top: 15px;
+        }
+
+        .ap-footer a {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.2);
+            display: inline-block;
+            padding: 8px 15px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: normal;
+            transition: background 0.3s;
+        }
+
+        .ap-footer a:hover {
+            background: rgba(255, 255, 255, 0.4);
+        }
+    </style>
+</head>
+<body class="green-theme">
+
+    <section id="ap" class="ap green-theme">
+        <h3>Lesson 6 – Kalakalang Panlabas</h3>
+
+        <div class="ap-nav">
+            <a href="APNAV4.html">🏠 Home</a>
+            <a href="APQ4_L1.html">📕 L1</a>
+            <a href="APQ4_L2.html">📘 L2</a>
+            <a href="APQ4_L3.html">📗 L3</a>
+            <a href="APQ4_L4.html">📙 L4</a>
+            <a href="APQ4_L5.html">📒 L5</a>
+            <a href="APQ4_L6.html">📕 L6</a>
+        </div>
+
+        <h4>Depinisyon ng Kalakalang Panlabas</h4>
+        <p>
+            Ang <strong>Kalakalang Panlabas</strong> ay ang palitan ng produkto at serbisyo sa pagitan ng mga bansa. Ito ay nagaganap sapagkat walang bansa ang maaaring makatugon sa lahat ng kanyang pangangailangan ng walang tulong mula sa ibang bansa.
+        </p>
+        <p>
+            <strong>Bilateral:</strong> 2 bansa (hal. U.S at PH)<br>
+            <strong>Bloc:</strong> Organisasyon at 1 bansa (hal. APEC at PH)
+        </p>
+        <p>
+            <strong>EKSPORT (Pagluluwas):</strong> pagpapadala ng mga produkto at serbisyo sa ibang bansa<br>
+            <strong>IMPORT (Pag-aangkat):</strong> pagbili ng kalakal mula sa ibang bansa
+        </p>
+
+        <h4>Dahilan ng Kalakalang Panlabas</h4>
+        <ol>
+            <li><strong>Pagkakaiba ng Teknolohiya</strong></li>
+            <li><strong>Pagkakaiba sa Pinagkukunang Yaman</strong></li>
+            <li><strong>Pagkakaiba sa Panlasa</strong></li>
+            <li><strong>Pagkakaiba sa Halaga ng Produksyon</strong></li>
+        </ol>
+
+        <h4>Patakarang Umaapekto sa Kalakalang Panlabas</h4>
+        <table>
+            <tr>
+                <th>Patakaran</th>
+                <th>Deskripsyon</th>
+            </tr>
+            <tr>
+                <td><strong>Taripa/Tariff</strong></td>
+                <td>Buwis sa mga produktong inaangkat. Nagpapataas ng presyo at nagpapababa ng benta ng inaangkat na produkto. Nagpapataw ng mataas na taripa upang mapigil ang pagpasok ng dayuhang produktong kalaban ng lokal na produkto.</td>
+            </tr>
+            <tr>
+                <td><strong>Kota (Quota)</strong></td>
+                <td>Maaaring limitahan (kotahan) ang pagpasok ng mga kalabang produkto.</td>
+            </tr>
+            <tr>
+                <td><strong>Subsidy</strong></td>
+                <td>Tulong na ibinibigay ng gobyerno upang bumaba ang halaga ng produksyon ng mga lokal na produkto.</td>
+            </tr>
+        </table>
+
+        <h4>Batayan ng Kalakalang Panlabas (David Ricardo)</h4>
+        <table>
+            <tr>
+                <th>Konsepto</th>
+                <th>Deskripsyon</th>
+            </tr>
+            <tr>
+                <td><strong>Absolute Advantage</strong></td>
+                <td>Nakakalikha ng mas maraming bilang ng produkto gamit ang mas kaunting salik ng produksyon kumpara sa ibang bansa.</td>
+            </tr>
+            <tr>
+                <td><strong>Comparative Advantage</strong></td>
+                <td>Ang bansa ay magkakaroon ng espesyalisasyon sa paglikha ng kalakal. Kapag kaya ng bansa gawin ang kalakal ng mas efficient kumpara sa ibang bansa. Hal. Cebu may comparative advantage sa pagluto ng Lechon.</td>
+            </tr>
+        </table>
+
+        <h4>Balance of Trade (BOT)</h4>
+        <p>
+            Kalagayan ng kabayaran ng pagluluwas (export) at sa pag-aangkat (import).
+        </p>
+        <ul>
+            <li><strong>Trade Deficit:</strong> import > export</li>
+            <li><strong>Trade Surplus:</strong> import < export</li>
+        </ul>
+
+        <h4>Kabutihan ng Pakikipagkalakalan</h4>
+        <ul>
+            <li>Mas maraming produkto ang mapagpipilian sa pamilihan.</li>
+            <li>Napapataas nito ang kalidad ng mga produkto na nabibili sa pamilihan.</li>
+            <li>Nagkakaroon ng pagkakaunawaan ang mamamayan ng bansang nakikipagkalakalan.</li>
+            <li>Lumalawak ang pamilihan ng mga produkto sa bansa.</li>
+        </ul>
+
+        <h4>Di-Kabutihan ng Pakikipagkalakalan</h4>
+        <ul>
+            <li>Nagiging palaasa ang mga mamamayan sa produktong imported.</li>
+            <li>Hindi nalilinang ang pagkamalikhain ng mga mamamayan dahil umaasa na lamang sila sa mga produktong gawa sa ibang bansa.</li>
+            <li>Pagkawala ng sariling pagkakakilanlan bunga ng pagpasok ng dayuhang kultura sa lipunan.</li>
+        </ul>
+
+        <h4>Samahang Pandaigdigang Pang-ekonomiko</h4>
+        <table>
+            <tr>
+                <th>Samahan</th>
+                <th>Deskripsyon at Layunin</th>
+            </tr>
+            <tr>
+                <td><strong>World Trade Organization (WTO)</strong></td>
+                <td>Pinasinayaan at nabuo noong Enero 1, 1995. Samahang namamahala sa pandaigdigang patakaran ng sistema ng kalakalan o global trading system sa pagitan ng mga kasaping estado o member states.<br><br>
+                <strong>Layunin:</strong>
+                <ul>
+                    <li>Pagsusulong ng maayos na kalakalan sa pamamagitan ng pagpapababa ng hadlang sa kalakalan (trade barriers)</li>
+                    <li>Plataporma para sa negosasyon at tulong-teknikal sa developing countries</li>
+                    <li>Paggamit ng trade sanction sa mga kasaping hindi sumusunod sa desisyon ng samahan</li>
+                </ul>
+                </td>
+            </tr>
+            <tr>
+                <td><strong>Asia-Pacific Economic Council (APEC)</strong></td>
+                <td>Isulong ang kaunlarang pang-ekonomiya at katiwasayan sa rehiyong Asia-Pacific. Itinatag noong Nobyembre 1989.<br><br>
+                <strong>Layunin:</strong>
+                <ul>
+                    <li>Liberalisasyon ng pakikipagkalakalan at pamumuhunan</li>
+                    <li>Pagpapabilis at pagpapadali ng pagnenegosyo</li>
+                    <li>Pagtutulungang pang-ekonomiya at teknikal</li>
+                </ul>
+                </td>
+            </tr>
+            <tr>
+                <td><strong>Association of Southeast Asian Nations (ASEAN)</strong></td>
+                <td>Paunlarin at isulong ang malayang kalakalan sa bawat kasapi ng ASEAN pati ang mga bansang dialogue partner nito. Itinatag noong August 8, 1967.<br><br>
+                <strong>Layunin:</strong>
+                <ul>
+                    <li>Upang maging ganap ito, nabuo ang ASEAN Free Trade Area (AFTA) noong January 28, 1992, sa Singapore.</li>
+                    <li>Nakabatay sa Common Effective Preferential Tariff (CEPT) na nag-aalis ng taripa at quota para sa mas malayang daloy ng produkto sa ASEAN.</li>
+                </ul>
+                </td>
+            </tr>
+        </table>
+
+        <h4>Programang Nagtataguyod sa Kalakalang Panlabas</h4>
+        <table>
+            <tr>
+                <th>Programa</th>
+                <th>Deskripsyon</th>
+            </tr>
+            <tr>
+                <td><strong>Liberalisasyon sa Sektor ng Pagbabangko (R.A 7721)</strong></td>
+                <td>Pinapayagan ang dayuhang bangko na magtayo at magpatakbo ng sangay sa bansa.</td>
+            </tr>
+            <tr>
+                <td><strong>Foreign Trade Services Corps (FTSC)</strong></td>
+                <td>Nagtataguyod ng mga lokal na produkto sa pandaigdigang pamilihan sa pamamagitan ng iba't ibang estratehiya.</td>
+            </tr>
+            <tr>
+                <td><strong>Trade and Industry Information Center (TIIC)</strong></td>
+                <td>Nangangalap at nagpapalaganap ng datos at impormasyon tungkol sa ekonomiya, kalakalan, at industriya, pamahalaan, at kapakanan ng mamimili.</td>
+            </tr>
+            <tr>
+                <td><strong>Center for Industrial Competitiveness</strong></td>
+                <td>Naglulunsad ng mga programa at pagsasanay upang mapahusay ang kakayahan at produktibidad ng manggagawa.</td>
+            </tr>
+        </table>
+
+        <h4>Karagdagang Impormasyon</h4>
+        <ul>
+            <li><strong>Liberalisasyon:</strong> pagtanggal ng kota at taripa sa pakikipagkalakalan.</li>
+            <li><strong>Deregulasyon:</strong> pagtanggal ng pakikialam ng pamahalaan sa panlabas na kalakalan.</li>
+            <li><strong>Dolyar:</strong> common currency sa pandaigdigang kalakalan.</li>
+            <li><strong>Pribatisasyon:</strong> pagbebenta ng pag-aari ng gobyerno sa mga pribadong kompanya.</li>
+            <li><strong>Balance of Payment:</strong> pandaigdigang batayan o sukatan para sa mga gawaing pang-ekonomiya.</li>
+            <li><strong>Dumping:</strong> pagdagsa ng mga sobrang kalakal ng isang mas malakas na bansa tungo sa mas mahinang bansa.</li>
+            <li><strong>Kota/Quota:</strong> ang takdang dami ng mga produkto na maaaring iluwas sa isang bansa.</li>
+            <li><strong>Balance of Payment:</strong> talaang nagpapakita ng transaksyon ng isang bansa sa iba't ibang bahagi ng mundo.</li>
+        </ul>
+
+        <footer>
+            <p>2025 Lesson 6: Kalakalang Panlabas | Designed by Rolly Jr.</p>
+            <nav class="ap-footer">
+                <a href="APNAV4.html">Return to Main Page</a>
+            </nav>
+        </footer>
+    </section>
+
+</body>
+</html>

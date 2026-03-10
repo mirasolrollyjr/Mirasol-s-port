@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Araling Panlipunan - All Quarters</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+            min-height: 100vh;
+            color: #fff;
+        }
+
+        .main-header {
+            text-align: center;
+            padding: 60px 20px 40px;
+        }
+
+        .main-header h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .main-header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            color: #a8edea;
+        }
+
+        .quarters-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            align-items: stretch;
+            gap: 25px;
+            flex-wrap: nowrap;
+        }
+
+        .quarter-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px 25px;
+            text-align: center;
+            border: 2px solid rgba(255,255,255,0.2);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-decoration: none;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            flex: 1;
+            min-width: 250px;
+            max-width: 300px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .quarter-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            opacity: 0;
+            transition: opacity 0.3s;
+            z-index: -1;
+        }
+
+        .quarter-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            border-color: rgba(255,255,255,0.4);
+        }
+
+        .q1-card::before {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+        }
+        .q1-card:hover::before {
+            opacity: 1;
+        }
+
+        .q2-card::before {
+            background: linear-gradient(135deg, #0044cc 0%, #66a3ff 100%);
+        }
+        .q2-card:hover::before {
+            opacity: 1;
+        }
+
+        .q3-card::before {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .q3-card:hover::before {
+            opacity: 1;
+        }
+
+        .q4-card::before {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+        .q4-card:hover::before {
+            opacity: 1;
+        }
+
+        .quarter-icon {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .quarter-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .quarter-desc {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            line-height: 1.4;
+        }
+
+        .lesson-count {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 6px 16px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px;
+            color: rgba(255,255,255,0.6);
+        }
+
+        footer a {
+            color: #38ef7d;
+            text-decoration: none;
+        }
+
+        @media (max-width: 1200px) {
+            .quarters-container {
+                flex-wrap: wrap;
+            }
+            .quarter-card {
+                min-width: 200px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-header h1 {
+                font-size: 2rem;
+            }
+            .quarters-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            .quarter-card {
+                max-width: 350px;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <h1>📚 Araling Panlipunan</h1>
+        <p>Interactive Lessons for Grade 9 - All Quarters</p>
+    </header>
+
+    <main class="quarters-container">
+        
+        <a href="APNAV1.html" class="quarter-card q1-card">
+            <span class="quarter-icon">🎯</span>
+            <h2 class="quarter-title">Quarter 1</h2>
+            <p class="quarter-desc">Introduction to Economics<br>Basic Economic Concepts<br>Production & Consumption</p>
+            <span class="lesson-count">6 Lessons</span>
+            <p class="quarter-desc"><br>IN NOTEBOOK</p>
+        </a>
+
+        <a href="APNAV2.html" class="quarter-card q2-card">
+            <span class="quarter-icon">⚖️</span>
+            <h2 class="quarter-title">Quarter 2</h2>
+            <p class="quarter-desc">Demand & Supply<br>Market Equilibrium<br>Market Structures & Regulation</p>
+            <span class="lesson-count">6 Lessons (Active)</span>
+        </a>
+
+        <a href="APNAV3.html" class="quarter-card q3-card">
+            <span class="quarter-icon">🌏</span>
+            <h2 class="quarter-title">Quarter 3</h2>
+            <p class="quarter-desc">Philippine Economic History<br>Economic Development<br>Globalization</p>
+            <span class="lesson-count">6 Lessons</span>
+            <p class="quarter-desc"><br>IN NOTEBOOK</p>
+        </a>
+
+        <a href="APNAV4.html" class="quarter-card q4-card">
+            <span class="quarter-icon">🏛️</span>
+            <h2 class="quarter-title">Quarter 4</h2>
+            <p class="quarter-desc">Current Economic Issues<br>Sustainable Development<br>Future of Philippine Economy</p>
+            <span class="lesson-count">6 Lessons</span>
+        </a>
+
+    </main>
+
+    <footer>
+        <p>2025 Araling Panlipunan Lessons | Designed by <strong>Rolly Jr.</strong></p>
+        <p><a href="index.html">← Return to Main Page</a></p>
+    </footer>
+
+</body>
+</html>
