@@ -291,6 +291,7 @@
             margin-bottom: 1.5rem;
         }
 
+        /* Q2 Lesson Image (with link) */
         .lesson-image {
             width: 100%;
             height: 200px;
@@ -298,11 +299,143 @@
             border-radius: 1rem;
             transition: all 0.3s ease;
             cursor: pointer;
+            margin-top: 1rem;
+            display: block;
         }
 
         .lesson-image:hover {
             transform: scale(1.02);
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Q3 & Q4 Full Width Image (no link, maxed) */
+        .lesson-image-full {
+            width: 100%;
+            height: auto;
+            max-height: 400px;
+            object-fit: contain;
+            border-radius: 1rem;
+            margin-top: 1rem;
+            display: block;
+            background: rgba(0,0,0,0.2);
+        }
+
+        /* Lesson Link Buttons for Q3 & Q4 */
+        .lesson-link-btn {
+            display: inline-block;
+            padding: 0.8rem 1.5rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 9999px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            text-align: center;
+            margin-top: 0.5rem;
+        }
+
+        .lesson-link-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(99, 102, 241, 0.3);
+        }
+
+        /* Concept Boxes for Q3 Lessons */
+        .concept-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .concept-box {
+            background: rgba(99, 102, 241, 0.1);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            border-radius: 1rem;
+            padding: 1.2rem;
+            transition: all 0.3s ease;
+        }
+
+        .concept-box:hover {
+            transform: translateY(-3px);
+            background: rgba(99, 102, 241, 0.2);
+            border-color: var(--primary);
+        }
+
+        .concept-box h4 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .concept-box p {
+            font-size: 0.85rem;
+            color: var(--light);
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        .concept-box .term {
+            display: inline-block;
+            background: rgba(236, 72, 153, 0.2);
+            color: var(--secondary);
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.8rem;
+            margin: 0.2rem;
+        }
+
+        .concept-box ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .concept-box li {
+            font-size: 0.85rem;
+            color: var(--light);
+            padding: 0.3rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .concept-box li:last-child {
+            border-bottom: none;
+        }
+
+        .concept-box .label {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        /* Table Style for DOM */
+        .dom-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 0.5rem;
+            font-size: 0.85rem;
+        }
+
+        .dom-table th {
+            background: rgba(99, 102, 241, 0.3);
+            color: white;
+            padding: 0.5rem;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .dom-table td {
+            padding: 0.5rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            color: var(--light);
+        }
+
+        .dom-table tr:hover td {
+            background: rgba(99, 102, 241, 0.1);
         }
 
         /* Code Blocks */
@@ -402,6 +535,10 @@
             nav {
                 display: none;
             }
+
+            .concept-grid {
+                grid-template-columns: 1fr;
+            }
         }
 
         /* Fade in animation */
@@ -448,7 +585,8 @@
     <!-- Quarter Navigation -->
     <section>
         <div class="quarter-tabs">
-            <a href="#q2" class="quarter-tab active" target="_self">2nd Quarter</a>
+            <a href="#q2" class="quarter-tab" target="_self">2nd Quarter</a>
+            <a href="#q3" class="quarter-tab active" target="_self">3rd Quarter</a>
             <a href="#q4" class="quarter-tab" target="_self">4th Quarter</a>
         </div>
     </section>
@@ -568,6 +706,237 @@
         </div>
     </section>
 
+    <!-- 3rd Quarter Lessons -->
+    <section id="q3">
+        <h2 class="section-title">3rd Quarter Lessons</h2>
+        <div class="lessons-grid">
+
+            <!-- Q3 Lesson 1 -->
+            <div class="lesson-card fade-in">
+                <div class="lesson-header">
+                    <span class="lesson-number">Q3 Lesson 1</span>
+                    <h3 class="lesson-title">Intro to JavaScript</h3>
+                </div>
+                <div class="lesson-content">
+                    <p class="lesson-description">
+                        Introduction to JavaScript, the client-side scripting language created by Brendan Eich. 
+                        Learned about interpreted languages, OOP concepts, and key terminology.
+                    </p>
+                    <div class="concept-grid">
+                        <div class="concept-box">
+                            <h4>📝 Definition</h4>
+                            <p><span class="term">Script</span> Instructions connecting existing components</p>
+                            <p><span class="term">JavaScript</span> Client-side language by Brendan Eich (Mocha/Live Script)</p>
+                        </div>
+                        <div class="concept-box">
+                            <h4>⚡ Characteristics</h4>
+                            <p><span class="label">Interpreted:</span> Runs in browser</p>
+                            <p><span class="label">OOP:</span> Treats elements as objects</p>
+                        </div>
+                        <div class="concept-box">
+                            <h4>🔑 Key Terms</h4>
+                            <p>Objects, Methods, Properties, Events, Parameters</p>
+                        </div>
+                    </div>
+                    <!-- No hyperlink, full width image -->
+                    <img src="Q3L01_IMAGE.jpg" alt="Q3 Lesson 1" class="lesson-image-full">
+                </div>
+            </div>
+
+            <!-- Q3 Lesson 2 -->
+            <div class="lesson-card fade-in">
+                <div class="lesson-header">
+                    <span class="lesson-number">Q3 Lesson 2</span>
+                    <h3 class="lesson-title">JS Features</h3>
+                </div>
+                <div class="lesson-content">
+                    <p class="lesson-description">
+                        Explored JavaScript features, capabilities, and potential risks. Learned about high-level 
+                        syntax and dynamic typing.
+                    </p>
+                    <div class="concept-grid">
+                        <div class="concept-box">
+                            <h4>✨ Features</h4>
+                            <p><span class="label">High-level:</span> English-like words</p>
+                            <p><span class="label">Dynamic:</span> Variable types depend on assigned value</p>
+                        </div>
+                        <div class="concept-box">
+                            <h4>🚀 Capabilities</h4>
+                            <ul>
+                                <li>Event reactions</li>
+                                <li>Data validation</li>
+                                <li>Cookies</li>
+                                <li>Dynamic menus</li>
+                            </ul>
+                        </div>
+                        <div class="concept-box">
+                            <h4>⚠️ Risks</h4>
+                            <ul>
+                                <li>Browser compatibility</li>
+                                <li>Code extraction/security</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <!-- No hyperlink, full width image -->
+                    <img src="Q3L02_IMAGE.jpg" alt="Q3 Lesson 2" class="lesson-image-full">
+                </div>
+            </div>
+
+            <!-- Q3 Lesson 3 -->
+            <div class="lesson-card fade-in">
+                <div class="lesson-header">
+                    <span class="lesson-number">Q3 Lesson 3</span>
+                    <h3 class="lesson-title">Syntax & DOM</h3>
+                </div>
+                <div class="lesson-content">
+                    <p class="lesson-description">
+                        Learned about the Document Object Model (DOM) and JavaScript syntax rules including 
+                        parsing, objects, properties, and methods.
+                    </p>
+                    <div class="concept-grid">
+                        <div class="concept-box">
+                            <h4>📚 Concepts</h4>
+                            <p><span class="label">DOM:</span> Interface for document manipulation</p>
+                            <p><span class="label">Parsing:</span> Interpreting syntax</p>
+                        </div>
+                        <div class="concept-box" style="grid-column: span 2;">
+                            <h4>📋 Object Reference</h4>
+                            <table class="dom-table">
+                                <tr>
+                                    <th>Object</th>
+                                    <th>Prop/Method</th>
+                                    <th>Description</th>
+                                </tr>
+                                <tr>
+                                    <td>Doc</td>
+                                    <td>bgColor</td>
+                                    <td>Background</td>
+                                </tr>
+                                <tr>
+                                    <td>Doc</td>
+                                    <td>write()</td>
+                                    <td>Text output</td>
+                                </tr>
+                            </table>
+                        </div>
+                        <div class="concept-box">
+                            <h4>💻 Syntax Rules</h4>
+                            <p>Quotes for strings</p>
+                            <p><span class="term">//</span> for comments</p>
+                            <p><span class="term">+</span> for concatenation</p>
+                        </div>
+                    </div>
+                    <!-- No hyperlink, full width image -->
+                    <img src="Q3L03_IMAGE.jpg" alt="Q3 Lesson 3" class="lesson-image-full">
+                </div>
+            </div>
+
+            <!-- Q3 Lesson 4 -->
+            <div class="lesson-card fade-in">
+                <div class="lesson-header">
+                    <span class="lesson-number">Q3 Lesson 4</span>
+                    <h3 class="lesson-title">Variables & Operators</h3>
+                </div>
+                <div class="lesson-content">
+                    <p class="lesson-description">
+                        Mastered JavaScript variables, scopes, data types, and operators for mathematical, 
+                        assignment, and comparison operations.
+                    </p>
+                    <div class="concept-grid">
+                        <div class="concept-box">
+                            <h4>📦 Scope</h4>
+                            <p><span class="label">Global:</span> Accessible everywhere</p>
+                            <p><span class="label">Local:</span> Function-only access</p>
+                        </div>
+                        <div class="concept-box">
+                            <h4>🔢 Data Types</h4>
+                            <ul>
+                                <li>String</li>
+                                <li>Int / Float</li>
+                                <li>Boolean</li>
+                                <li>Null</li>
+                            </ul>
+                        </div>
+                        <div class="concept-box">
+                            <h4>➕ Operators</h4>
+                            <p><span class="label">Math:</span> +, -, *, /</p>
+                            <p><span class="label">Assign:</span> =, +=</p>
+                            <p><span class="label">Compare:</span> ==, ===, !=</p>
+                        </div>
+                    </div>
+                    <!-- No hyperlink, full width image -->
+                    <img src="Q3L04_IMAGE.jpg" alt="Q3 Lesson 4" class="lesson-image-full">
+                </div>
+            </div>
+
+            <!-- Q3 Lesson 5 -->
+            <div class="lesson-card fade-in">
+                <div class="lesson-header">
+                    <span class="lesson-number">Q3 Lesson 5</span>
+                    <h3 class="lesson-title">Functions</h3>
+                </div>
+                <div class="lesson-content">
+                    <p class="lesson-description">
+                        Learned about JavaScript functions - reusable blocks of code that can be called 
+                        multiple times. Explored concatenation and logical operators.
+                    </p>
+                    <div class="concept-grid">
+                        <div class="concept-box">
+                            <h4>🔗 Concatenation</h4>
+                            <p>Combining strings together using <span class="term">+</span> operator</p>
+                        </div>
+                        <div class="concept-box">
+                            <h4>🧮 Logic Operators</h4>
+                            <p><span class="term">&&</span> AND</p>
+                            <p><span class="term">||</span> OR</p>
+                        </div>
+                        <div class="concept-box">
+                            <h4>⚙️ Function</h4>
+                            <p>Reusable dormant code</p>
+                            <p>Defined as <span class="term">function name()</span></p>
+                            <p>Returns values to calling script</p>
+                        </div>
+                    </div>
+                    <!-- No hyperlink, full width image -->
+                    <img src="Q3L05_IMAGE.jpg" alt="Q3 Lesson 5" class="lesson-image-full">
+                </div>
+            </div>
+
+            <!-- Q3 Lesson 6 -->
+            <div class="lesson-card fade-in">
+                <div class="lesson-header">
+                    <span class="lesson-number">Q3 Lesson 6</span>
+                    <h3 class="lesson-title">JS Objects</h3>
+                </div>
+                <div class="lesson-content">
+                    <p class="lesson-description">
+                        Explored JavaScript objects, tags, window and navigator objects, and event handling 
+                        triggered by user interactions.
+                    </p>
+                    <div class="concept-grid">
+                        <div class="concept-box">
+                            <h4>🏷️ Tags</h4>
+                            <p><span class="term">&lt;script&gt;</span></p>
+                        </div>
+                        <div class="concept-box">
+                            <h4>🪟 Objects</h4>
+                            <p><span class="label">Window:</span> Main object</p>
+                            <p><span class="label">Navigator:</span> Browser info</p>
+                        </div>
+                        <div class="concept-box">
+                            <h4>🎯 Events</h4>
+                            <p>Triggered by user (<span class="term">onclick</span>)</p>
+                            <p>Placement: Head, Body, External</p>
+                        </div>
+                    </div>
+                    <!-- No hyperlink, full width image -->
+                    <img src="Q3L06_IMAGE.jpg" alt="Q3 Lesson 6" class="lesson-image-full">
+                </div>
+            </div>
+
+        </div>
+    </section>
+
     <!-- 4th Quarter Lessons -->
     <section id="q4">
         <h2 class="section-title">4th Quarter Lessons</h2>
@@ -586,9 +955,9 @@
                         include events, form validation, cookies, and the difference between static 
                         and dynamic websites.
                     </p>
-                    <a href="ICT4Q_L1.html" target="_self">
-                        <img src="ICT4Q_L1.jfif" alt="Q4 Lesson 1" class="lesson-image">
-                    </a>
+                    <a href="ICT4Q_L1.html" class="lesson-link-btn" target="_self">Lesson 1</a>
+                    <!-- No hyperlink on image, full width -->
+                    <img src="Q4L01_IMAGE.jpg" alt="Q4 Lesson 1" class="lesson-image-full">
                 </div>
             </div>
 
@@ -604,9 +973,9 @@
                         when page loads), or as external .js files. Also learned about comments using // 
                         for single line and /* */ for multiple lines.
                     </p>
-                    <a href="ICT4Q_L2.html" target="_self">
-                        <img src="ICT4Q_L2.jfif" alt="Q4 Lesson 2" class="lesson-image">
-                    </a>
+                    <a href="ICT4Q_L2.html" class="lesson-link-btn" target="_self">Lesson 2</a>
+                    <!-- No hyperlink on image, full width -->
+                    <img src="Q4L02_IMAGE.jpg" alt="Q4 Lesson 2" class="lesson-image-full">
                 </div>
             </div>
 
@@ -622,9 +991,9 @@
                         client-side scripting, and object-oriented programming. Explored objects, methods, 
                         properties, and data types.
                     </p>
-                    <a href="ICT4Q_L3.html" target="_self">
-                        <img src="ICT4Q_L3.jfif" alt="Q4 Lesson 3" class="lesson-image">
-                    </a>
+                    <a href="ICT4Q_L3.html" class="lesson-link-btn" target="_self">Lesson 3</a>
+                    <!-- No hyperlink on image, full width -->
+                    <img src="Q4L03_IMAGE.jpg" alt="Q4 Lesson 3" class="lesson-image-full">
                 </div>
             </div>
 
@@ -640,9 +1009,9 @@
                         Discovered 3 popup boxes: Alert, Prompt, and Confirm. Also learned comparison 
                         operators and conditional statements.
                     </p>
-                    <a href="ICT4Q_L4.html" target="_self">
-                        <img src="ICT4Q_L4.jfif" alt="Q4 Lesson 4" class="lesson-image">
-                    </a>
+                    <a href="ICT4Q_L4.html" class="lesson-link-btn" target="_self">Lesson 4</a>
+                    <!-- No hyperlink on image, full width -->
+                    <img src="Q4L04_IMAGE.jpg" alt="Q4 Lesson 4" class="lesson-image-full">
                 </div>
             </div>
 
