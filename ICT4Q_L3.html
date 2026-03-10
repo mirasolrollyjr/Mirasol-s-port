@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>4th Qtr Lesson 3: JavaScript Characteristics</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Fira+Code&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #f4f6f9;
+      color: #333;
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+    }
+    header {
+      background: #0077b6;
+      color: white;
+      text-align: center;
+      padding: 30px 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    header h1 { margin: 0; font-size: 2em; }
+    main {
+      max-width: 900px;
+      margin: 30px auto;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      padding: 30px;
+    }
+    section { margin-bottom: 25px; }
+    h2 {
+      color: #0077b6;
+      border-bottom: 2px solid #90e0ef;
+      padding-bottom: 5px;
+    }
+    h3 { color: #005f99; margin-top: 20px; }
+    pre, code {
+  background-color: #1e1e1e;
+  color: #d4d4d4;
+  font-family: 'Fira Code', monospace;
+  font-size: 14px;
+  border-radius: 8px;
+  padding: 15px;
+  line-height: 1.5;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  max-width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #333;
+}
+
+pre {
+  margin-top: 10px;
+  margin-bottom: 15px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+}
+
+code {
+  padding: 2px 6px;
+  font-size: 13px;
+  background-color: #2d2d2d;
+  color: #ff6b6b;
+  border-radius: 4px;
+}
+    pre {
+      margin-top: 5px;
+      margin-bottom: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    th, td {
+      border: 1px solid #ccc;
+      padding: 10px;
+      text-align: left;
+    }
+    th {
+      background-color: #0077b6;
+      color: white;
+    }
+    tr:nth-child(even) { background-color: #f9f9f9; }
+    tr:hover { background-color: #e3f2fd; }
+    ul { margin-left: 20px; }
+    .key-concept {
+      background: #e0f7fa;
+      border-left: 5px solid #0077b6;
+      padding: 15px;
+      margin: 15px 0;
+      border-radius: 5px;
+    }
+    nav {
+      margin-top: 1.2rem;
+      text-align: center;
+    }
+    nav a {
+      margin: 0 15px;
+      font-weight: 500;
+      transition: color 0.3s, transform 0.3s ease;
+      text-decoration: none;
+      color: inherit;
+      font-size: 1.2rem;
+    }
+    nav a:hover {
+      color: #FFD369;
+      transform: scale(1.4);
+    }
+    footer {
+      text-align: center;
+      padding: 15px;
+      background: #0077b6;
+      color: white;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Lesson 3: JavaScript Characteristics & Objects</h1>
+    <nav>
+      <a href="ICT.html#q4">Return to ICT</a>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h2>Characteristics of JavaScript</h2>
+      
+      <h3>1. Interpreted Language</h3>
+      <p>Requires a browser to run. Created to work with HTML. Source code can be seen when viewing page source.</p>
+
+      <h3>2. Scripting Language</h3>
+      <p>Treated like programming languages but designed for simple repetitive tasks. Provides instructions to other programs rather than containing the whole program.</p>
+
+      <h3>3. Client-Side Scripting</h3>
+      <p>Executed on the user's machine (browser), not the server. Key difference: Server-side runs on hosting machine, client-side runs on user's computer.</p>
+
+      <h3>4. Object-Oriented Programming (OOP)</h3>
+      <p>Treats every element as an object. Each object has associated functions called <strong>methods</strong> - things objects know how to do.</p>
+    </section>
+
+    <section>
+      <h2>Key Concepts to Understand</h2>
+      <div class="key-concept">
+        <h3>Objects</h3>
+        <p>Items that exist in the browser: window, page, status bar, date/time.</p>
+      </div>
+      <div class="key-concept">
+        <h3>Methods</h3>
+        <p>Actions performed on or by an object. Functions designed for specific purposes like math or parsing.</p>
+      </div>
+      <div class="key-concept">
+        <h3>Properties</h3>
+        <p>Existing subsection of an object. Characteristics that describe the object.</p>
+      </div>
+      <div class="key-concept">
+        <h3>Event</h3>
+        <p>Something that happens: loading a page, hovering over a link, clicking a button.</p>
+      </div>
+      <div class="key-concept">
+        <h3>Parameter</h3>
+        <p>Data describing characteristics of an object or method.</p>
+      </div>
+      <div class="key-concept">
+        <h3>Type & Type Conversion</h3>
+        <p>Type: integer, string, floating point, boolean. Type conversion: changing a variable from one type to another.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Commonly Used Objects, Methods & Properties</h2>
+      
+      <h3>Window Object</h3>
+      <p>Main object. Many properties are objects themselves (document, frame, location).</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Method/Property</th>
+            <th>Function</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>location</td><td>Go to a new location</td></tr>
+          <tr><td>open</td><td>Open a new window</td></tr>
+          <tr><td>setTimeout</td><td>Set time interval before event</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Document Object</h3>
+      <p>Derived from window object. Container for all HTML, HEAD, and BODY objects.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Method/Property</th>
+            <th>Function</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>fgColor</td><td>Set foreground color</td></tr>
+          <tr><td>cookie</td><td>Read cookie information</td></tr>
+          <tr><td>write</td><td>Display a message</td></tr>
+          <tr><td>lastModified</td><td>Display last modified date</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Math Object</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Method/Property</th>
+            <th>Function</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>PI</td><td>Value of PI (3.14159...)</td></tr>
+          <tr><td>pow(a,b)</td><td>a to the power of b</td></tr>
+          <tr><td>max(a,b)</td><td>Returns larger value</td></tr>
+          <tr><td>min(a,b)</td><td>Returns smaller value</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Navigator Object</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Property</th>
+            <th>Function</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>appName</td><td>Browser code name</td></tr>
+          <tr><td>appVersion</td><td>Browser release version</td></tr>
+          <tr><td>cookieEnabled</td><td>Check if cookies enabled</td></tr>
+          <tr><td>platform</td><td>Operating system description</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Data Types</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Data Type</th>
+            <th>Description</th>
+            <th>Example</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Character</td><td>Single character/symbol</td><td>'x', '@', 'y'</td></tr>
+          <tr><td>String</td><td>Series of characters</td><td>"somevariable", "64kgold"</td></tr>
+          <tr><td>Integer</td><td>Whole numbers</td><td>...,-2,-1,0,1,2,...</td></tr>
+          <tr><td>Float/Double</td><td>Decimal numbers</td><td>97.1, -97.1</td></tr>
+          <tr><td>Boolean</td><td>True or False</td><td>true, false</td></tr>
+          <tr><td>Function</td><td>Set of instructions</td><td>function name()</td></tr>
+          <tr><td>Object</td><td>Browser items</td><td>window, document</td></tr>
+          <tr><td>Array</td><td>Set of values with keys</td><td>[1, 2, 3, 4]</td></tr>
+          <tr><td>Undefined</td><td>No value assigned yet</td><td>var x;</td></tr>
+          <tr><td>Null</td><td>Assigned null value</td><td>var x = null;</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Declaring Variables</h2>
+      <p>Use <code>var</code> statement. Good practice to pre-define variables.</p>
+      <pre><code>// Declaring one variable
+var firstname;
+
+// Declaring several variables
+var firstname, lastname;
+
+// Declaring and assigning value
+var firstname = "Crispin";
+
+// Declaring multiple with values
+var firstname = "Basilio", lastname = "Santiago";</code></pre>
+    </section>
+
+    <section>
+      <h2>Rules for Naming Variables</h2>
+      <ul>
+        <li>Can contain letters, digits 0-9, and underscore</li>
+        <li>No spaces between characters</li>
+        <li>No punctuation (comma, period, etc.)</li>
+        <li>First character cannot be a digit</li>
+        <li>Case-sensitive: firstname ≠ Firstname</li>
+        <li>Avoid reserved words (words JavaScript uses)</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <nav>
+      <a href="ICT.html#q4">Return to ICT Lessons</a>
+    </nav>
+    <p>2025 4th Qtr Lesson 3: JS Characteristics | Designed by Rolly Jr.</p>
+  </footer>
+
+</body>
+</html>

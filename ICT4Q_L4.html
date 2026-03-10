@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset=" UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>4th Qtr Lesson 4: Events & Popup Boxes</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Fira+Code&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #f4f6f9;
+      color: #333;
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+    }
+    header {
+      background: #0077b6;
+      color: white;
+      text-align: center;
+      padding: 30px 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    header h1 { margin: 0; font-size: 2em; }
+    main {
+      max-width: 900px;
+      margin: 30px auto;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      padding: 30px;
+    }
+    section { margin-bottom: 25px; }
+    h2 {
+      color: #0077b6;
+      border-bottom: 2px solid #90e0ef;
+      padding-bottom: 5px;
+    }
+    h3 { color: #005f99; margin-top: 20px; }
+   pre, code {
+  background-color: #1e1e1e;
+  color: #d4d4d4;
+  font-family: 'Fira Code', monospace;
+  font-size: 14px;
+  border-radius: 8px;
+  padding: 15px;
+  line-height: 1.5;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  max-width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #333;
+}
+
+pre {
+  margin-top: 10px;
+  margin-bottom: 15px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+}
+
+code {
+  padding: 2px 6px;
+  font-size: 13px;
+  background-color: #2d2d2d;
+  color: #ff6b6b;
+  border-radius: 4px;
+}
+    pre {
+      margin-top: 5px;
+      margin-bottom: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    th, td {
+      border: 1px solid #ccc;
+      padding: 10px;
+      text-align: left;
+    }
+    th {
+      background-color: #0077b6;
+      color: white;
+    }
+    tr:nth-child(even) { background-color: #f9f9f9; }
+    tr:hover { background-color: #e3f2fd; }
+    ul { margin-left: 20px; }
+    .popup-box {
+      background: #fff3cd;
+      border: 3px solid #ffc107;
+      border-radius: 10px;
+      padding: 20px;
+      margin: 15px 0;
+    }
+    nav {
+      margin-top: 1.2rem;
+      text-align: center;
+    }
+    nav a {
+      margin: 0 15px;
+      font-weight: 500;
+      transition: color 0.3s, transform 0.3s ease;
+      text-decoration: none;
+      color: inherit;
+      font-size: 1.2rem;
+    }
+    nav a:hover {
+      color: #FFD369;
+      transform: scale(1.4);
+    }
+    footer {
+      text-align: center;
+      padding: 15px;
+      background: #0077b6;
+      color: white;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Lesson 4: Events & Popup Boxes</h1>
+    <nav>
+      <a href="ICT.html#q4">Return to ICT</a>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h2>What are Events?</h2>
+      <p>Events are actions triggered by mouse clicks, function calls, keyboard strokes, loading images, submitting forms, etc. Functions will not work without a force that triggers them.</p>
+    </section>
+
+    <section>
+      <h2>Common Event Triggers</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Event Attribute</th>
+            <th>When Triggered</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>onabort</td><td>Image loading interrupted</td></tr>
+          <tr><td>onblur</td><td>Element loses focus</td></tr>
+          <tr><td>onchange</td><td>User changes field content</td></tr>
+          <tr><td>onclick</td><td>Mouse click on object</td></tr>
+          <tr><td>ondblclick</td><td>Double mouse click</td></tr>
+          <tr><td>onerror</td><td>Error loading document/image</td></tr>
+          <tr><td>onfocus</td><td>Element gets focus</td></tr>
+          <tr><td>onkeydown</td><td>Keyboard key pressed</td></tr>
+          <tr><td>onkeypress</td><td>Keyboard key held down</td></tr>
+          <tr><td>onkeyup</td><td>Keyboard key released</td></tr>
+          <tr><td>onload</td><td>Page/image finished loading</td></tr>
+          <tr><td>onmousedown</td><td>Mouse button pressed</td></tr>
+          <tr><td>onmousemove</td><td>Mouse moved</td></tr>
+          <tr><td>onmouseout</td><td>Mouse moved off element</td></tr>
+          <tr><td>onmouseover</td><td>Mouse moved over element</td></tr>
+          <tr><td>onmouseup</td><td>Mouse button released</td></tr>
+          <tr><td>onreset</td><td>Reset button clicked</td></tr>
+          <tr><td>onresize</td><td>Window/frame resized</td></tr>
+          <tr><td>onselect</td><td>Text selected</td></tr>
+          <tr><td>onsubmit</td><td>Submit button clicked</td></tr>
+          <tr><td>onunload</td><td>User exits page</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Special Event Uses</h2>
+      
+      <h3>onload and onunload</h3>
+      <p>Triggered when user enters or exits a page. Used to check browser version and manage cookies.</p>
+
+      <h3>onfocus, onblur, onchange</h3>
+      <p>Often used for form field validation.</p>
+
+      <h3>onsubmit</h3>
+      <p>Validates all form fields before submitting.</p>
+      <pre><code>&lt;form method="post" action="trial.htm" onsubmit="return checkFields()"&gt;</code></pre>
+      <p>When submit clicked → calls checkFields() → returns true (submit) or false (don't submit).</p>
+
+      <h3>onmouseover and onmouseout</h3>
+      <p>Used for animations. Example: button changes image when hovered.</p>
+
+      <h3>onclick</h3>
+      <p>Connects to another page or triggers function (like popup boxes).</p>
+    </section>
+
+    <section>
+      <h2>Popup Boxes</h2>
+      <p>Windows that pop out of the screen - before page loads, during events, or before leaving. Three types:</p>
+
+      <div class="popup-box">
+        <h3>1. Alert Box</h3>
+        <p>Used to ensure user reads an important message.</p>
+        <p><strong>Syntax:</strong> <code>alert("message");</code></p>
+        <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;title&gt;Alert Box&lt;/title&gt;
+  &lt;script type="text/JavaScript"&gt;
+    function show_alert() {
+      alert("WARNING! WARNING!");
+    }
+  &lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;input type="button" onclick="show_alert()" value="show alert box"&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+      </div>
+
+      <div class="popup-box">
+        <h3>2. Prompt Box</h3>
+        <p>Gathers user input before continuing. Returns value if OK clicked, null if Cancel.</p>
+        <p><strong>Syntax:</strong> <code>prompt("message", "defaultvalue");</code></p>
+        <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;title&gt;Prompt Box&lt;/title&gt;
+  &lt;script type="text/JavaScript"&gt;
+    function show_prompt() {
+      var name = prompt("Please enter your name:", "nameless");
+      if (name != null && name != "") {
+        document.write("Welcome " + name + "! Please come in");
+      }
+    }
+  &lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;input type="button" onclick="show_prompt()" value="show prompt"&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+      </div>
+
+      <div class="popup-box">
+        <h3>3. Confirm Box</h3>
+        <p>User verifies or accepts something. Returns true (OK) or false (Cancel).</p>
+        <p><strong>Syntax:</strong> <code>confirm("message");</code></p>
+        <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;title&gt;Confirm Box&lt;/title&gt;
+  &lt;script type="text/JavaScript"&gt;
+    function show_confirm() {
+      var ans = confirm("Do you want to proceed?");
+      if (ans == true) {
+        document.write("You have entered stage 2");
+      } else {
+        document.write("You are still at stage 1");
+      }
+    }
+  &lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;input type="button" onclick="show_confirm()" value="show confirm box"&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+      </div>
+    </section>
+
+    <section>
+      <h2>Variables & Expressions</h2>
+      <p>A variable is temporary storage for values and expressions. Expressions are formulas using mathematical symbols.</p>
+      <p><strong>Example:</strong> <code>x = 1 + 3</code> → x holds value 4</p>
+
+      <h3>Variable Declaration Rules</h3>
+      <ul>
+        <li>Case-sensitive: "X" ≠ "x"</li>
+        <li>Must begin with letter or underscore</li>
+        <li>Rest can be letters, numbers, underscores</li>
+        <li>Avoid reserved words</li>
+        <li>If not declared but assigned value → auto-declared</li>
+        <li>Can hold numbers, expressions, string literals</li>
+        <li>String literals = text in quotation marks</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Arithmetic Operators</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Operator</th>
+            <th>Description</th>
+            <th>Example</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>+</td><td>Addition</td><td>Sum = x + y</td></tr>
+          <tr><td>-</td><td>Subtraction</td><td>Diff = x - y</td></tr>
+          <tr><td>*</td><td>Multiplication</td><td>Times = x * y</td></tr>
+          <tr><td>/</td><td>Division</td><td>Div = x / y</td></tr>
+          <tr><td>%</td><td>Modulus (remainder)</td><td>Mod = x % y</td></tr>
+          <tr><td>++</td><td>Increment by 1</td><td>Inc = x++</td></tr>
+          <tr><td>--</td><td>Decrement by 1</td><td>Dec = x--</td></tr>
+        </tbody>
+      </table>
+
+      <h3>String Concatenation</h3>
+      <p>Using + to combine strings. Adding string + number = string result.</p>
+      <pre><code>SentenceA = "Good";
+SentenceB = "Morning";
+SentenceC = SentenceA + " " + SentenceB + 2 + 4;
+// Output: Good Morning 24</code></pre>
+
+      <h3>Order of Precedence</h3>
+      <ol>
+        <li>Innermost parentheses</li>
+        <li>Outer parentheses</li>
+        <li>Multiplication, Division, Modulus</li>
+        <li>Addition, Subtraction</li>
+      </ol>
+      <pre><code>X = 5 + 3 / 2 * 6    // = 14 (division first, then multiplication, then addition)
+Y = (5 + 3) / 2 * 6  // = 24 (parentheses first)</code></pre>
+    </section>
+
+    <section>
+      <h2>Comparison Operators</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Operator</th>
+            <th>Description</th>
+            <th>Example</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>==</td><td>Equal to</td><td>x == y</td></tr>
+          <tr><td>===</td><td>Equal value and type</td><td>x === y</td></tr>
+          <tr><td>!=</td><td>Not equal</td><td>x != y</td></tr>
+          <tr><td>!==</td><td>Not equal value or type</td><td>x !== y</td></tr>
+          <tr><td>&gt;</td><td>Greater than</td><td>x > y</td></tr>
+          <tr><td>&lt;</td><td>Less than</td><td>x < y</td></tr>
+          <tr><td>&gt;=</td><td>Greater than or equal</td><td>x >= y</td></tr>
+          <tr><td>&lt;=</td><td>Less than or equal</td><td>x <= y</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Logical Operators</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Operator</th>
+            <th>Description</th>
+            <th>Example</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>&&</td><td>AND</td><td>(x==y) && (x>3)</td></tr>
+          <tr><td>||</td><td>OR</td><td>(x==y) || (x>3)</td></tr>
+          <tr><td>!</td><td>NOT</td><td>!(x==y)</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Conditional Statements</h2>
+      
+      <h3>Conditional (Ternary) Operator</h3>
+      <p><strong>Syntax:</strong> <code>variablename = (condition) ? value1 : value2</code></p>
+      <pre><code>myFavorite = (color == "pink") ? "Terrific" : "Change color";</code></pre>
+
+      <h3>if Statement</h3>
+      <pre><code>if (coins == 5) {
+  document.write("Buy the Orange!");
+}</code></pre>
+
+      <h3>if-else if-else Statement</h3>
+      <pre><code>if (coins == 5) {
+  document.write("Buy the Orange");
+} else if (coins < 4) {
+  document.write("Buy the Apple");
+} else {
+  document.write("Buy nothing");
+}</code></pre>
+
+      <h3>switch Statement</h3>
+      <p>Like if statement but checks one variable against multiple cases. Use <code>break</code> to stop execution.</p>
+    </section>
+  </main>
+
+  <footer>
+    <nav>
+      <a href="ICT.html#q4">Return to ICT Lessons</a>
+    </nav>
+    <p>2025 4th Qtr Lesson 4: Events & Popup Boxes | Designed by Rolly Jr.</p>
+  </footer>
+
+</body>
+</html>

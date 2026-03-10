@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>4th Qtr Lesson 2: Script Placement</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Fira+Code&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #f4f6f9;
+      color: #333;
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+    }
+    header {
+      background: #0077b6;
+      color: white;
+      text-align: center;
+      padding: 30px 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    header h1 { margin: 0; font-size: 2em; }
+    main {
+      max-width: 900px;
+      margin: 30px auto;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      padding: 30px;
+    }
+    section { margin-bottom: 25px; }
+    h2 {
+      color: #0077b6;
+      border-bottom: 2px solid #90e0ef;
+      padding-bottom: 5px;
+    }
+    h3 { color: #005f99; margin-top: 20px; }
+   pre, code {
+  background-color: #1e1e1e;
+  color: #d4d4d4;
+  font-family: 'Fira Code', monospace;
+  font-size: 14px;
+  border-radius: 8px;
+  padding: 15px;
+  line-height: 1.5;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  max-width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #333;
+}
+
+pre {
+  margin-top: 10px;
+  margin-bottom: 15px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+}
+
+code {
+  padding: 2px 6px;
+  font-size: 13px;
+  background-color: #2d2d2d;
+  color: #ff6b6b;
+  border-radius: 4px;
+}
+    pre {
+      margin-top: 5px;
+      margin-bottom: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+    .code-box {
+      background: #fff3cd;
+      border-left: 5px solid #ffc107;
+      padding: 15px;
+      margin: 10px 0;
+      border-radius: 5px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    th, td {
+      border: 1px solid #ccc;
+      padding: 10px;
+      text-align: left;
+    }
+    th {
+      background-color: #0077b6;
+      color: white;
+    }
+    tr:nth-child(even) { background-color: #f9f9f9; }
+    tr:hover { background-color: #e3f2fd; }
+    ul { margin-left: 20px; }
+    nav {
+      margin-top: 1.2rem;
+      text-align: center;
+    }
+    nav a {
+      margin: 0 15px;
+      font-weight: 500;
+      transition: color 0.3s, transform 0.3s ease;
+      text-decoration: none;
+      color: inherit;
+      font-size: 1.2rem;
+    }
+    nav a:hover {
+      color: #FFD369;
+      transform: scale(1.4);
+    }
+    footer {
+      text-align: center;
+      padding: 15px;
+      background: #0077b6;
+      color: white;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Lesson 2: Where to Place Scripts</h1>
+    <nav>
+      <a href="ICT.html#q4">Return to ICT</a>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h2>Script Placement Options</h2>
+      <p>You can control when JavaScript executes by placing scripts in different sections of HTML. This allows pre-loading or event-triggered execution.</p>
+    </section>
+
+    <section>
+      <h2>1. HEAD Section</h2>
+      <p>Scripts here are <strong>pre-loaded</strong> - executed before any event triggers. Ideal for functions that need to be ready when the page loads.</p>
+      <div class="code-box">
+        <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;title&gt;JavaScript&lt;/title&gt;
+  &lt;script type="text/JavaScript"&gt;
+    function intro() {
+      alert("Welcome Visitor!");
+    }
+  &lt;/script&gt;
+&lt;/head&gt;
+&lt;body onload="intro()"&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+      </div>
+    </section>
+
+    <section>
+      <h2>2. BODY Section</h2>
+      <p>Scripts here execute when the page loads, after the HTML content is displayed.</p>
+      <div class="code-box">
+        <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;title&gt;JavaScript&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;script type="text/JavaScript"&gt;
+    document.write("Message by JavaScript");
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+      </div>
+    </section>
+
+    <section>
+      <h2>3. HEAD & BODY Combined</h2>
+      <p>You can place multiple script tags wherever needed.</p>
+      <div class="code-box">
+        <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;title&gt;JavaScript&lt;/title&gt;
+  &lt;script type="text/JavaScript"&gt;
+    document.write("Head Section");
+  &lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;script type="text/JavaScript"&gt;
+    document.write("Body Section");
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+      </div>
+    </section>
+
+    <section>
+      <h2>4. External JavaScript</h2>
+      <p>External files are helpful when controlling multiple HTML pages. No need to rewrite code.</p>
+      <ul>
+        <li>Save file with <code>.js</code> extension</li>
+        <li>Use <code>src</code> attribute to link</li>
+        <li>External file does NOT contain &lt;script&gt; tags</li>
+      </ul>
+      <div class="code-box">
+        <pre><code>&lt;script type="text/JavaScript" src="myJavaScript.js"&gt;&lt;/script&gt;</code></pre>
+      </div>
+    </section>
+
+    <section>
+      <h2>JavaScript Guidelines</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Guideline</th>
+            <th>Description</th>
+            <th>Example</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Case Sensitive</td>
+            <td>Uppercase ≠ lowercase</td>
+            <td>myHome ≠ MyHome</td>
+          </tr>
+          <tr>
+            <td>White Space</td>
+            <td>Ignored within code lines</td>
+            <td>var name = "Grace" = var name="Grace"</td>
+          </tr>
+          <tr>
+            <td>Breaking Code Lines</td>
+            <td>Use backslash \ to break</td>
+            <td>document.write("wow\Philippines")</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Comments in JavaScript</h2>
+      <ul>
+        <li><strong>Single line:</strong> <code>// This is a comment</code></li>
+        <li><strong>Multiple lines:</strong> <code>/* This is a multi-line comment */</code></li>
+      </ul>
+      <pre><code>&lt;script type="text/JavaScript"&gt;
+  document.write("My comment");
+  /*This is a multiple line comment*/
+  document.write("Their comment");
+&lt;/script&gt;</code></pre>
+    </section>
+  </main>
+
+  <footer>
+    <nav>
+      <a href="ICT.html#q4">Return to ICT Lessons</a>
+    </nav>
+    <p>2025 4th Qtr Lesson 2: Script Placement | Designed by Rolly Jr.</p>
+  </footer>
+
+</body>
+</html>
